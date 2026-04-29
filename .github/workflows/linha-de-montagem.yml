@@ -1,0 +1,29 @@
+# 1. Nome do nosso robô
+name: Minha Primeira Linha de Montagem
+
+# 2. O GATILHO: Quando o robô deve trabalhar? 
+# "on: push" significa: sempre que chegar código novo!
+on:
+  push:
+    branches: [ "main" ]
+
+# 3. AS TAREFAS: O que o robô vai fazer?
+jobs:
+  build-e-teste:
+    # Onde ele vai trabalhar? (Num computador virtual Linux)
+    runs-on: ubuntu-latest
+
+    steps:
+      # Passo A: Baixar o código que o aluno enviou
+      - name: Baixando o código
+        uses: actions/checkout@v4
+
+      # Passo B: Instalar o Node.js (o motor do nosso projeto)
+      - name: Instalando o Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Passo C: Rodar o nosso arquivo de teste
+      - name: Executando o script de teste
+        run: node teste.js
